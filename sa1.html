@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will you be my girlfriend? 💖</title>
+  <style>
+    :root {--bg:#0f172a;--card:#0b1220;--accent:#ff3c78;--muted:#b0b6c1}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#100a1f,#000);font-family:'Poppins',sans-serif;color:#fff}
+    .wrap{width:360px;max-width:95%;background:rgba(255,255,255,0.05);border-radius:20px;padding:28px;box-shadow:0 0 20px rgba(255,60,120,0.4);position:relative;text-align:center;overflow:hidden}
+    .page{display:none;flex-direction:column;gap:18px;align-items:center}
+    .page.active{display:flex;animation:fadeIn 0.8s ease}
+    h1{font-size:22px;margin:0;color:#ff8fb3}
+    p{margin:0;color:#dbeafe}
+    .buttons{display:flex;gap:12px;justify-content:center;width:100%;}
+    button{padding:10px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:600;transition:all 0.3s ease;font-size:15px}
+    .yes{background:linear-gradient(90deg,#ff3c78,#ff91a4);color:#111}
+    .no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.2)}
+    .final h1{color:#ffb3c6;font-size:24px;}
+    .final p{font-size:17px;color:#ffe4ec}
+    @keyframes fadeIn{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="page active" data-index="1">
+      <h1>Hey... will you be my girlfriend? 💌</h1>
+      <p>Main promise karta hu — har din tumhe hassane ki koshish karunga. 💫</p>
+      <div class="buttons">
+        <button class="yes" onclick="registerYes()">Yes ❤️</button>
+        <button class="no" onclick="nextPage()">No 😅</button>
+      </div>
+    </div>
+
+    <div class="page" data-index="2">
+      <h1>Tum meri zindagi ki sabse khoobsurat feeling banogi kya? 💖</h1>
+      <p>(Ek baar soch lo… ye pyaar lifetime warranty ke saath aata hai 😍)</p>
+      <div class="buttons">
+        <button class="yes" onclick="registerYes()">Haan 💞</button>
+        <button class="no" onclick="nextPage()">Nahi 🙈</button>
+      </div>
+    </div>
+
+    <div class="page" data-index="3">
+      <h1>Socha hai tumhare bina din kitne adhure lagte hain? 🌙</h1>
+      <p>(Dil keh raha hai, bas ek 'Yes' keh do aur duniya roshan ho jaaye 💫)</p>
+      <div class="buttons">
+        <button class="yes" onclick="registerYes()">Bilkul ❤️</button>
+        <button class="no" onclick="nextPage()">Nahi abhi 😅</button>
+      </div>
+    </div>
+
+    <div class="page" data-index="4">
+      <h1>Tumhare bina sab kuch adhura lagta hai… sambhaloge mera dil? 💘</h1>
+      <p>(Dil fragile hai, handle with love 💕)</p>
+      <div class="buttons">
+        <button class="yes" onclick="registerYes()">Sambhal lunga 💖</button>
+        <button class="no" onclick="nextPage()">Abhi nahi 😜</button>
+      </div>
+    </div>
+
+    <div class="page" data-index="5">
+      <h1>Bas ek baar 'Yes' keh do… aur dil se dil tak connection pakka. 💞</h1>
+      <p>(Last chance — pyaar online bhi register hota hai 😉)</p>
+      <div class="buttons">
+        <button class="yes" onclick="registerYes()">Yes, forever ❤️</button>
+        <button class="no" onclick="removeNo(this)">No 😢</button>
+      </div>
+    </div>
+
+    <div class="page final" data-index="success">
+      <h1>Congratulations My Love 💘</h1>
+      <p id="successMsg">Ab se ye dil sirf <span id="registeredName">tumhare</span> naam se dhadkega. ❤️</p>
+      <p>Forever yours — sealed with a smile 😍</p>
+    </div>
+  </div>
+
+  <script>
+    const pages = Array.from(document.querySelectorAll('.page'));
+    let idx = 1;
+
+    function showPageByIndex(i){
+      pages.forEach(p => p.classList.remove('active'));
+      const toShow = pages.find(p => p.dataset.index == i || (i === 'success' && p.dataset.index=='success'));
+      if(toShow) toShow.classList.add('active');
+    }
+
+    function nextPage(){
+      idx = Math.min(5, idx + 1);
+      showPageByIndex(idx);
+    }
+
+    function registerYes(){
+      let name = prompt('Tumhara naam batao jisse dil register kar du? (optional)');
+      if(name === null) name = 'tumhare';
+      name = name.trim() || 'tumhare';
+      document.getElementById('registeredName').textContent = name;
+      showPageByIndex('success');
+    }
+
+    function removeNo(btn){
+      btn.remove();
+    }
+  </script>
+</body>
+</html>
